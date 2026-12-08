@@ -12,3 +12,13 @@ TEXTO_GUIA_COMPLETA += """
 • Formatos admitidos: PNG, JPG/JPEG, BMP y WebP.
 • Resolución recomendada: Panorámica 16:9 (1600×900 o 1920×1080 píxeles). La imagen se escala automáticamente al tamaño de la ventana.
 • Contraste y legibilidad: Se recomiendan fondos oscuros o de tono medio-bajo (luminosidad inferior al 40 %) para mantener el contraste con las curvas de colores vivos y las etiquetas claras."""
+
+TEXTO_GUIA_COMPLETA += """
+
+======================================================================
+5. SOLUCIÓN DE PROBLEMAS CON COMPONENTES SPICE
+======================================================================
+• Bloqueos o lentitud ('timestep too small'): Aísla el componente sospechoso (ventiladores, motores o integrados externos) sustituyéndolo temporalmente por una carga R + L serie.
+• Modelos MOSFET externos: Cambia la cabecera .MODEL ... NMOS( por .MODEL ... VDMOS( para compatibilidad nativa con Ngspice 36+.
+• Subcircuitos electromecánicos: Añade una red R-C de inercia mecánica para evitar transiciones instantáneas sin retardo físico.
+• Curvas planas a 0: Etiqueta explícitamente los cables clave en Qucs-S para evitar cambios automáticos de nombre (_net0, _net1...) y usa sondas de corriente I(VPr1)."""

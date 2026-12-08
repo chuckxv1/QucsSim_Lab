@@ -59,3 +59,12 @@ pip install PySpice pyinstaller
 
 Distribuido bajo licencia **GPL-3.0** (compatible con el ecosistema Qucs-S y Ngspice).
 # QucsSim_Lab
+
+## Solución de Problemas con Componentes SPICE
+
+Si al simular un esquema propio algún componente complejo (motores, ventiladores con tacómetro, MOSFET de potencia o integrados de librerías externas) provoca bloqueos, lentitud extrema o curvas planas a cero:
+
+1. **Verificar primero en Qucs-S (`F2`):** Si el registro de Ngspice muestra *`timestep too small`* o *`singular matrix`*, aísla el bloque sustituyendo temporalmente el componente complejo por una carga equivalente (`R + L` serie) para confirmar la estabilidad del resto del circuito.
+2. **Modelos externos (LTspice / MegaPack):** Adapta las cabeceras de MOSFET de potencia de `.MODEL ... NMOS(` a `.MODEL ... VDMOS(` para compatibilidad nativa con Ngspice 36+.
+3. **Subcircuitos con realimentación instantánea (ventiladores/motores):** Añade una red `R-C` de inercia mecánica (como hace `motor_qt.py` con `L_coil` y `B_tach`) para evitar oscilaciones numéricas de alta frecuencia.
+4. **Etiquetado fijo de nodos y sondas:** Asigna siempre nombres explícitos a los cables clave en Qucs-S (`V_gate`, `V_drain`, etc.) para evitar que se renumeren (`_net0`, `_net1`...) al editar el esquema, y usa sondas de corriente (`I(VPr1)`) para medir ramas.
