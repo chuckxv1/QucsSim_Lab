@@ -58,3 +58,4 @@ pip install PySpice pyinstaller
 ## Licencia
 
 Distribuido bajo licencia **GPL-3.0** (compatible con el ecosistema Qucs-S y Ngspice).
+# QucsSim_Lab
