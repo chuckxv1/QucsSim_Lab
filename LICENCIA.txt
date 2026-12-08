@@ -1,0 +1,2 @@
+Licencia Pública General de GNU (GPL-3.0), versión 3, 29 de junio de 2007.
+Este programa es software libre: puede redistribuirlo y/o modificarlo bajo los términos de la Licencia Pública General de GNU publicada por la Free Software Foundation, ya sea la versión 3 de la Licencia o cualquier versión posterior.

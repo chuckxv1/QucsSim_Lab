@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Ejecutar Qucs-S Live Lab Qt",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/app_qt.py",
+            "args": [
+                "${userHome}/circuitoselec/netlist.cir"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ]
+}
