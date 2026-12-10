@@ -8,6 +8,8 @@ Banco de pruebas interactivo desarrollado en **Python + PyQt5 + Ngspice (`libngs
 
 ![Captura de Qucs-S Live Lab Qt](docs/captura.png)
 
+![Visor de Esquema Animado en Tiempo Real](docs/captura2.png)
+
 ## Características Principales
 
 * **Integración directa con Qucs-S (`F2`):** Se lanza automáticamente al pulsar *Simular* en Qucs-S cargando el netlist activo (`.cir` / `.CIR`).

@@ -6,6 +6,8 @@ Interactive testbench built with **Python + PyQt5 + Ngspice (`libngspice`)** des
 
 ![Qucs-S Live Lab Qt Screenshot](docs/captura.png)
 
+![Animated Vector Schematic Viewer](docs/captura2.png)
+
 ## Key Features
 
 * **Direct Qucs-S Integration (`F2`):** Automatically launches after clicking *Simulate* in Qucs-S, loading the active netlist (`.cir` / `.CIR`).
