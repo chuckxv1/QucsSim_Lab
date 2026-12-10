@@ -1,3 +1,7 @@
+🌐 **Idioma / Language:** [🇪🇸 Español](README.es.md) | [🇬🇧 English](README.en.md)
+
+---
+
 # Qucs-S Live Lab Qt (Simulación Interactiva en Tiempo Real con Ngspice)
 
 Banco de pruebas interactivo desarrollado en **Python + PyQt5 + Ngspice (`libngspice`)** diseñado para integrarse directamente con **Qucs-S** (probado en Qucs-S 26.1.1 sobre Linux). Permite variar parámetros de circuitos en tiempo real mediante deslizadores, analizar formas de onda en vivo y visualizar el comportamiento eléctrico directamente sobre el esquema.
