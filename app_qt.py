@@ -23,21 +23,22 @@ from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from motor_qt import compilar_netlist_multi, worker_spice
 from esquema_animado import VentanaEsquemaAnimado
-from guia_textos import TEXTO_GUIA_RAPIDA, TEXTO_GUIA_COMPLETA
+from idiomas import TEXTOS
 
 
 class VentanaGuia(QDialog):
     """Diálogo con pestañas para mostrar la Guía Rápida y el Manual Completo."""
 
-    def __init__(self, parent=None):
+    def __init__(self, parent=None, lang='ES'):
+        tx = TEXTOS.get(lang, TEXTOS['ES'])
         super().__init__(parent)
         self.setWindowTitle("Guía - Qucs-S Live Lab Qt")
         self.resize(650, 480)
         self.setStyleSheet("background-color: #282a36; color: #f8f8f2;")
         lay = QVBoxLayout(self); tabs = QTabWidget()
-        t1 = QTextEdit(); t1.setReadOnly(True); t1.setPlainText(TEXTO_GUIA_RAPIDA)
-        t2 = QTextEdit(); t2.setReadOnly(True); t2.setPlainText(TEXTO_GUIA_COMPLETA)
-        tabs.addTab(t1, "Guía Rápida"); tabs.addTab(t2, "Manual Completo"); lay.addWidget(tabs)
+        t1 = QTextEdit(); t1.setReadOnly(True); t1.setPlainText(tx['guia_rap'])
+        t2 = QTextEdit(); t2.setReadOnly(True); t2.setPlainText(tx['guia_man'])
+        tabs.addTab(t1, tx["tab_rap"]); tabs.addTab(t2, tx["tab_man"]); lay.addWidget(tabs)
 
 
 class TarjetaVariable(QFrame):
@@ -124,11 +125,12 @@ class QucsLiveLabQt(QMainWindow):
         # Carga del fondo genérico interno o personalizado guardado en configuración
         self.cfg_path = os.path.expanduser("~/.config/qucssim_qt.json")
         base_dir = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
-        self.ruta_bg_def = os.path.join(base_dir, "fondo_paleta.bmp")
+        self.lang = "ES"; self.ruta_bg_def = os.path.join(base_dir, "fondo_paleta.bmp")
         ruta_bg = self.ruta_bg_def
         if os.path.exists(self.cfg_path):
             try:
                 c = json.load(open(self.cfg_path))
+                if c.get("lang") in ("ES", "EN"): self.lang = c["lang"]
                 if c.get("fondo") and os.path.exists(c["fondo"]): ruta_bg = c["fondo"]
             except Exception: pass
         self.bg_img = QImage(ruta_bg) if os.path.exists(ruta_bg) else None
@@ -165,11 +167,12 @@ class QucsLiveLabQt(QMainWindow):
         # Carga del fondo genérico interno o personalizado guardado en configuración
         self.cfg_path = os.path.expanduser("~/.config/qucssim_qt.json")
         base_dir = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
-        self.ruta_bg_def = os.path.join(base_dir, "fondo_paleta.bmp")
+        self.lang = "ES"; self.ruta_bg_def = os.path.join(base_dir, "fondo_paleta.bmp")
         ruta_bg = self.ruta_bg_def
         if os.path.exists(self.cfg_path):
             try:
                 c = json.load(open(self.cfg_path))
+                if c.get("lang") in ("ES", "EN"): self.lang = c["lang"]
                 if c.get("fondo") and os.path.exists(c["fondo"]): ruta_bg = c["fondo"]
             except Exception: pass
         self.bg_img = QImage(ruta_bg) if os.path.exists(ruta_bg) else None
@@ -194,19 +197,19 @@ class QucsLiveLabQt(QMainWindow):
 
         # Columna izquierda estrecha: carga de netlist, nodos, botonera y escalas
         v_izq = QVBoxLayout(); w_izq = QWidget(); w_izq.setLayout(v_izq); w_izq.setFixedWidth(255)
-        g1 = QGroupBox("1. Circuito Netlist"); v1 = QVBoxLayout(g1)
+        self.g1 = QGroupBox("1. Circuito Netlist"); g1 = self.g1; v1 = QVBoxLayout(g1)
         self.ed_cir = QLineEdit(cir_inicial); self.ed_cir.setToolTip("Ruta al archivo .cir / .CIR activo")
         h_c = QHBoxLayout()
         btn_b = QPushButton(st.standardIcon(QStyle.SP_DirOpenIcon), ""); btn_b.setToolTip("Buscar archivo netlist (.cir / .CIR)"); btn_b.clicked.connect(self.buscar_cir)
-        btn_q = QPushButton(st.standardIcon(QStyle.SP_BrowserReload), " Último"); btn_q.setToolTip("Cargar el último netlist generado por Qucs-S"); btn_q.clicked.connect(self.cargar_ultimo_qucs)
+        self.btn_q = QPushButton(st.standardIcon(QStyle.SP_BrowserReload), " Último"); btn_q = self.btn_q; btn_q.setToolTip("Cargar el último netlist generado por Qucs-S"); btn_q.clicked.connect(self.cargar_ultimo_qucs)
         h_c.addWidget(btn_b); h_c.addWidget(btn_q); v1.addWidget(self.ed_cir); v1.addLayout(h_c); v_izq.addWidget(g1)
 
-        g4 = QGroupBox("2. Nodos y Curvas"); v4 = QVBoxLayout(g4)
+        self.g4 = QGroupBox("2. Nodos y Curvas"); g4 = self.g4; v4 = QVBoxLayout(g4)
         self.ed_osc = QLineEdit("v_rpm, v_catodo_comun"); self.ed_osc.setToolTip("Nodos para el osciloscopio inferior separados por coma")
-        v4.addWidget(QLabel("Osciloscopio:")); v4.addWidget(self.ed_osc)
+        self.lbl_osc = QLabel("Osciloscopio:"); v4.addWidget(self.lbl_osc); v4.addWidget(self.ed_osc)
         self.txt_expr = QTextEdit("V_fan (V) = _net1 - v_drain\nV_gate (V) = v_gate\nI_LED (mA) = I(VPr1)")
         self.txt_expr.setToolTip("Expresiones para la gráfica superior (una por línea: Etiqueta = Fórmula)")
-        v4.addWidget(QLabel("Curvas superiores:")); v4.addWidget(self.txt_expr); v_izq.addWidget(g4)
+        self.lbl_cur = QLabel("Curvas superiores:"); v4.addWidget(self.lbl_cur); v4.addWidget(self.txt_expr); v_izq.addWidget(g4)
 
         h_b1 = QHBoxLayout()
         self.btn_init = QPushButton(st.standardIcon(QStyle.SP_MediaPlay), " Play"); self.btn_init.setToolTip("Iniciar o reanudar la simulación en tiempo real"); self.btn_init.clicked.connect(self.activar_manual)
@@ -217,12 +220,13 @@ class QucsLiveLabQt(QMainWindow):
         btn_clr = QPushButton(st.standardIcon(QStyle.SP_DialogResetButton), ""); btn_clr.setToolTip("Limpiar gráficas y reiniciar trazos"); btn_clr.clicked.connect(self.limpiar_grafica)
         btn_csv = QPushButton(st.standardIcon(QStyle.SP_DialogSaveButton), ""); btn_csv.setToolTip("Exportar historial de simulación a archivo CSV"); btn_csv.clicked.connect(self.exportar_csv)
         btn_bg = QPushButton(st.standardIcon(QStyle.SP_DesktopIcon), ""); btn_bg.setToolTip("Cambiar imagen de fondo personalizada (Cancelar restaura el fondo interno)"); btn_bg.clicked.connect(self.cambiar_fondo)
-        btn_guia = QPushButton(st.standardIcon(QStyle.SP_MessageBoxQuestion), ""); btn_guia.setToolTip("Abrir Guía Rápida y Manual Completo"); btn_guia.clicked.connect(lambda: VentanaGuia(self).exec_())
-        h_b2.addWidget(btn_clr); h_b2.addWidget(btn_csv); h_b2.addWidget(btn_bg); h_b2.addWidget(btn_guia); v_izq.addLayout(h_b2)
+        btn_guia = QPushButton(st.standardIcon(QStyle.SP_MessageBoxQuestion), ""); btn_guia.setToolTip("Abrir Guía Rápida y Manual Completo"); btn_guia.clicked.connect(lambda: VentanaGuia(self, self.lang).exec_())
+        self.btn_lang = QPushButton(self.lang); self.btn_lang.setMaximumWidth(34); self.btn_lang.setToolTip("Cambiar idioma / Switch language (ES / EN)"); self.btn_lang.clicked.connect(self.alternar_idioma)
+        h_b2.addWidget(btn_clr); h_b2.addWidget(btn_csv); h_b2.addWidget(btn_bg); h_b2.addWidget(self.btn_lang); h_b2.addWidget(btn_guia); v_izq.addLayout(h_b2)
 
-        g_sc = QGroupBox("3. Escalas Gráficas"); v_sc = QVBoxLayout(g_sc)
+        self.g_sc = QGroupBox("3. Escalas Gráficas"); g_sc = self.g_sc; v_sc = QVBoxLayout(g_sc)
         self.btn_scale = QPushButton("Escala: Auto"); self.btn_scale.setCheckable(True); self.btn_scale.setToolTip("Alternar entre escala automática adaptativa o manual fija")
-        self.btn_scale.toggled.connect(lambda on: self.btn_scale.setText("Escala: Manual" if on else "Escala: Auto"))
+        self.btn_scale.toggled.connect(lambda on: self.btn_scale.setText(TEXTOS[self.lang]["esc_man"] if on else TEXTOS[self.lang]["esc_auto"]))
         h_y = QHBoxLayout()
         self.ed_y1min, self.ed_y1max, self.ed_y2min, self.ed_y2max = QLineEdit("0"), QLineEdit("15"), QLineEdit("0"), QLineEdit("15")
         for w_e, tip in ((self.ed_y1min, "Y1 Mín"), (self.ed_y1max, "Y1 Máx"), (self.ed_y2min, "Y2 Mín"), (self.ed_y2max, "Y2 Máx")):
@@ -250,7 +254,7 @@ class QucsLiveLabQt(QMainWindow):
 
         # Columna derecha estrecha: canales variables paralelos y botón Esquema Animado
         v_vars = QVBoxLayout(); w_vars = QWidget(); w_vars.setLayout(v_vars); w_vars.setFixedWidth(265)
-        btn_add = QPushButton(st.standardIcon(QStyle.SP_FileDialogNewFolder), " + Añadir componente variable")
+        self.btn_add = QPushButton(st.standardIcon(QStyle.SP_FileDialogNewFolder), " + Añadir componente variable"); btn_add = self.btn_add
         btn_add.setToolTip("Añade un canal paralelo para variar otro componente o temperatura sin perder los actuales")
         btn_add.setStyleSheet("background-color: #50fa7b; color: #282a36; padding: 6px;")
         btn_add.clicked.connect(self.anadir_tarjeta); v_vars.addWidget(btn_add)
@@ -259,7 +263,7 @@ class QucsLiveLabQt(QMainWindow):
         self.cont_vars = QWidget(); self.lay_tarjetas = QVBoxLayout(self.cont_vars); self.lay_tarjetas.setAlignment(Qt.AlignTop); self.lay_tarjetas.setSpacing(6)
         scroll.setWidget(self.cont_vars); v_vars.addWidget(scroll)
 
-        btn_esq = QPushButton(st.standardIcon(QStyle.SP_FileDialogContentsView), " Esquema Animado")
+        self.btn_esq = QPushButton(st.standardIcon(QStyle.SP_FileDialogContentsView), " Esquema Animado"); btn_esq = self.btn_esq
         btn_esq.setToolTip("Abrir ventana de esquema animado con mapa de color eléctrico")
         btn_esq.setStyleSheet("background-color: #bd93f9; color: #282a36; padding: 6px;")
         btn_esq.clicked.connect(self.abrir_esquema); v_vars.addWidget(btn_esq); lay_main.addWidget(w_vars)
@@ -267,7 +271,7 @@ class QucsLiveLabQt(QMainWindow):
         self.setCentralWidget(central)
         if not self.ed_cir.text(): self.cargar_ultimo_qucs()
         else: self.analizar_cir()
-        self.timer = QTimer(self); self.timer.timeout.connect(self.bucle_tick); self.timer.start(80)
+        self.aplicar_idioma(); self.timer = QTimer(self); self.timer.timeout.connect(self.bucle_tick); self.timer.start(80)
 
     def paintEvent(self, event):
         """Dibuja la imagen de fondo escalada al tamaño actual de la ventana."""
@@ -311,11 +315,30 @@ class QucsLiveLabQt(QMainWindow):
     def reiniciar_si_activo(self):
         if not self.pausado: self.iniciar_motor()
 
+    def alternar_idioma(self):
+        self.lang = "EN" if self.lang == "ES" else "ES"; self.btn_lang.setText(self.lang)
+        try:
+            c = json.load(open(self.cfg_path)) if os.path.exists(self.cfg_path) else {}
+            c["lang"] = self.lang; json.dump(c, open(self.cfg_path, "w"))
+        except Exception: pass
+        self.aplicar_idioma()
+
+    def aplicar_idioma(self):
+        tx = TEXTOS[self.lang]
+        self.g1.setTitle(tx["g_cir"]); self.btn_q.setText(tx["btn_ult"]); self.g4.setTitle(tx["g_nod"])
+        self.lbl_osc.setText(tx["lbl_osc"]); self.lbl_cur.setText(tx["lbl_cur"])
+        self.btn_init.setText(tx["btn_play"]); self.btn_pausa.setText(tx["btn_pausa"]); self.g_sc.setTitle(tx["g_esc"])
+        self.btn_scale.setText(tx["esc_man"] if self.btn_scale.isChecked() else tx["esc_auto"])
+        self.btn_add.setText(tx["btn_add"]); self.btn_esq.setText(tx["btn_esq"])
+        self.ax1.set_xlabel(tx["ej_x"]); self.ax1_v.set_ylabel(tx["ej_c1"]); self.ax2.set_ylabel(tx["ej_v"]); self.ax2.set_xlabel(tx["ej_t"])
+        for i, t in enumerate(self.tarjetas): t.lbl_tit.setText(f"{tx['canal']} {i+1}")
+        self.canvas.draw_idle()
+
     def cambiar_fondo(self):
         r, _ = QFileDialog.getOpenFileName(self, "Seleccionar imagen de fondo (Cancelar = Fondo interno)", os.path.expanduser("~/Imágenes"), "Imágenes (*.png *.jpg *.jpeg *.bmp *.webp)")
         ruta = r if r and os.path.exists(r) else self.ruta_bg_def
         self.bg_img = QImage(ruta) if os.path.exists(ruta) else None
-        try: json.dump({"fondo": r if r else ""}, open(self.cfg_path, "w"))
+        try: c = json.load(open(self.cfg_path)) if os.path.exists(self.cfg_path) else {}; c["fondo"] = r if r else ""; json.dump(c, open(self.cfg_path, "w"))
         except Exception: pass
         self.update()
 
@@ -369,7 +392,7 @@ class QucsLiveLabQt(QMainWindow):
             if cands: sch = max(cands, key=os.path.getmtime)
         if os.path.exists(sch):
             if getattr(self, "win_esq", None): self.win_esq.close()
-            self.win_esq = VentanaEsquemaAnimado(sch, self); self.win_esq.show()
+            self.win_esq = VentanaEsquemaAnimado(sch, self, self.lang); self.win_esq.show()
 
     def bucle_tick(self):
         """Lee resultados de Ngspice, actualiza gráficas/esquema y envía nuevos valores."""

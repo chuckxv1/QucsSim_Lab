@@ -64,7 +64,8 @@ class LienzoEsquema(QGraphicsView):
 class VentanaEsquemaAnimado(QDialog):
     """Ventana secundaria que representa el esquema iluminado según tensiones en vivo."""
 
-    def __init__(self, ruta_sch, parent=None):
+    def __init__(self, ruta_sch, parent=None, lang='ES'):
+        from idiomas import TEXTOS; tx = TEXTOS.get(lang, TEXTOS['ES'])
         super().__init__(parent)
         self.setWindowTitle(f"Esquema Animado en Tiempo Real - {os.path.basename(ruta_sch)}")
         self.resize(1050, 720)
@@ -74,8 +75,8 @@ class VentanaEsquemaAnimado(QDialog):
         self._propagar_etiquetas()
 
         lay = QVBoxLayout(self); top = QHBoxLayout()
-        self.lbl_info = QLabel("Mapa de calor eléctrico: Azul (0 V) → Verde (6 V) → Rojo (12 V+) | Rueda: Zoom | Arrastrar: Mover")
-        btn_fit = QPushButton("Ajustar Vista"); btn_fit.setStyleSheet("background:#44475a; padding:4px 10px;")
+        self.lbl_info = QLabel(tx["esq_info"])
+        btn_fit = QPushButton(tx["esq_fit"]); btn_fit.setStyleSheet("background:#44475a; padding:4px 10px;")
         btn_fit.clicked.connect(lambda: self.view.fitInView(self.scene.itemsBoundingRect(), Qt.KeepAspectRatio))
         top.addWidget(self.lbl_info); top.addStretch(); top.addWidget(btn_fit); lay.addLayout(top)
 
