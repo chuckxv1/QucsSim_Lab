@@ -1,4 +1,4 @@
-🌐 **Idioma / Language:** [🇪🇸 Español](README.es.md) | [🇬🇧 English](README.en.md)
+🌐 **Idioma / Language:** [🇪🇸 Español](README.md) | [🇬🇧 English](README.en.md)
 
 ---
 
