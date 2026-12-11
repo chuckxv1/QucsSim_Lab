@@ -1,5 +1,5 @@
 """
-Interfaz gráfica principal de Qucs-S Live Lab Qt (app_qt.py).
+Interfaz gráfica principal de QucsSim_Lab Lab Qt (app_qt.py).
 Organizada en 3 columnas: herramientas a la izquierda, gráficas en tiempo real
 en el centro y canales de componentes variables en paralelo a la derecha.
 """
@@ -32,7 +32,7 @@ class VentanaGuia(QDialog):
     def __init__(self, parent=None, lang='ES'):
         tx = TEXTOS.get(lang, TEXTOS['ES'])
         super().__init__(parent)
-        self.setWindowTitle("Guía - Qucs-S Live Lab Qt")
+        self.setWindowTitle("Guía - QucsSim_Lab Qt")
         self.resize(650, 480)
         self.setStyleSheet("background-color: #282a36; color: #f8f8f2;")
         lay = QVBoxLayout(self); tabs = QTabWidget()
@@ -114,7 +114,7 @@ class QucsLiveLabQt(QMainWindow):
 
     def __init__(self, cir_inicial=""):
         super().__init__()
-        self.setWindowTitle("Qucs-S Live Lab (Qt + Ngspice Tiempo Real)")
+        self.setWindowTitle("QucsSim_Lab (Qt + Ngspice Tiempo Real)")
         self.resize(1420, 820)
         self.proceso, self.cola_in, self.cola_out = None, None, None
         self.pausado, self.auto_sweep, self.ocupado = True, False, False
