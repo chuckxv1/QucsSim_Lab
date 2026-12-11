@@ -30,12 +30,23 @@
   </script>
 
   <style>
-    :root { --bg: #07090e; --card: rgba(14, 19, 29, 0.82); --cyan: #00f0ff; --yellow: #fcee0a; --pink: #ff0055; --text: #e6edf3; }
+    :root {
+      --bg: #07090e;
+      --glass: rgba(11, 16, 26, 0.58);
+      --glass-hover: rgba(16, 24, 38, 0.72);
+      --cyan: #00f0ff;
+      --yellow: #fcee0a;
+      --pink: #ff0055;
+      --green: #00ff66;
+      --text: #f0f6fc;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-     body {
+
+    body {
       background-color: var(--bg);
       background-image: 
-        linear-gradient(rgba(7, 9, 14, 0.45), rgba(7, 9, 14, 0.55)),
+        linear-gradient(rgba(7, 9, 14, 0.42), rgba(7, 9, 14, 0.55)),
         url("./fondoweb.jpeg");
       background-size: cover;
       background-position: center center;
@@ -44,20 +55,207 @@
       color: var(--text);
       font-family: monospace;
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
-    .wrap { max-width: 1000px; margin: 0 auto; padding: 2rem 1.2rem; }
-    header { border: 2px solid var(--cyan); background: var(--card); padding: 2rem; margin-bottom: 2rem; }
-    h1 { color: var(--yellow); font-size: 2.2rem; margin-bottom: 0.5rem; }
-    h2 { color: var(--cyan); border-bottom: 1px solid #263042; padding-bottom: 0.4rem; margin: 2rem 0 1rem; }
-    .badges span { display: inline-block; border: 1px solid var(--pink); color: var(--pink); padding: 0.2rem 0.6rem; margin: 0.3rem 0.3rem 0 0; font-size: 0.85rem; }
-    .btn { display: inline-block; margin-top: 1.2rem; padding: 0.7rem 1.3rem; background: var(--yellow); color: #000; text-decoration: none; font-weight: bold; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-    .box { background: var(--card); border-left: 3px solid var(--cyan); padding: 1.2rem; }
-    .gallery img { width: 100%; border: 1px solid var(--cyan); margin-top: 1rem; border-radius: 4px; }
-    pre { background: #030407; border: 1px solid #263042; padding: 1rem; overflow-x: auto; color: #00ff66; margin: 0.8rem 0; }
-    footer { margin-top: 3rem; text-align: center; color: #8b949e; font-size: 0.85rem; }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 0;
+    }
+
+    /* PANEL PRINCIPAL (ANCLADO AL LATERAL IZQUIERDO CON CORTE DIAGONAL DERECHO) */
+    header {
+      width: 92%;
+      margin-right: auto;
+      margin-bottom: 2.5rem;
+      padding: 2.2rem 3rem 2.2rem 2.5rem;
+      background: var(--glass);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      border-left: 4px solid var(--cyan);
+      border-top: 1px solid rgba(0, 240, 255, 0.45);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.25);
+      clip-path: polygon(0 0, calc(100% - 45px) 0, 100% 45px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55);
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .badges span {
+      display: inline-block;
+      border: 1px solid var(--pink);
+      background: rgba(255, 0, 85, 0.12);
+      color: var(--pink);
+      padding: 0.2rem 0.6rem;
+      margin-right: 0.4rem;
+      font-size: 0.85rem;
+    }
+
+    .lang-switch button {
+      background: rgba(7, 9, 14, 0.7);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 0.35rem 0.8rem;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .lang-switch button.active, .lang-switch button:hover {
+      background: var(--cyan);
+      color: #000;
+    }
+
+    h1 {
+      color: var(--yellow);
+      font-size: 2.4rem;
+      text-shadow: 2px 2px 0px rgba(255, 0, 85, 0.6);
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      color: var(--cyan);
+      padding: 0.4rem 1.5rem;
+      margin: 2.5rem 0 1.2rem;
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1.3rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--yellow);
+      color: #000;
+      text-decoration: none;
+      font-weight: bold;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateX(4px);
+      box-shadow: 0 0 18px rgba(252, 238, 10, 0.6);
+    }
+
+    /* PANELES DE CAPACIDADES (SURGEN ALTERNANDO IZQUIERDA Y DERECHA) */
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .box {
+      width: 86%;
+      padding: 1.6rem 2.2rem;
+      background: var(--glass);
+      backdrop-filter: blur(10px) saturate(130%);
+      -webkit-backdrop-filter: blur(10px) saturate(130%);
+      transition: background 0.25s, transform 0.25s;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .box:hover {
+      background: var(--glass-hover);
+    }
+
+    /* Tarjetas impares: nacen del borde IZQUIERDO */
+    .box:nth-child(odd) {
+      margin-right: auto;
+      border-left: 4px solid var(--cyan);
+      border-top: 1px solid rgba(0, 240, 255, 0.35);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      clip-path: polygon(0 0, calc(100% - 35px) 0, 100% 35px, 100% 100%, 0 100%);
+    }
+
+    /* Tarjetas pares: nacen del borde DERECHO */
+    .box:nth-child(even) {
+      margin-left: auto;
+      text-align: right;
+      border-right: 4px solid var(--pink);
+      border-top: 1px solid rgba(255, 0, 85, 0.35);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      clip-path: polygon(35px 0, 100% 0, 100% 100%, 0 100%, 0 35px);
+    }
+
+    .box h3 {
+      color: var(--yellow);
+      margin-bottom: 0.4rem;
+      font-size: 1.2rem;
+    }
+
+    /* PANEL DE GALERÍA (EMERGE DESDE LA DERECHA) */
+    .gallery {
+      width: 92%;
+      margin-left: auto;
+      margin-top: 2.5rem;
+      padding: 2rem 2.5rem;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-right: 4px solid var(--yellow);
+      border-top: 1px solid rgba(252, 238, 10, 0.35);
+      clip-path: polygon(40px 0, 100% 0, 100% 100%, 0 100%, 0 40px);
+    }
+
+    .gallery img {
+      width: 100%;
+      border: 1px solid rgba(0, 240, 255, 0.5);
+      margin-top: 1.2rem;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    }
+
+    /* PANEL DE DESPLIEGUE (EMERGE DESDE LA IZQUIERDA) */
+    .deploy-panel {
+      width: 88%;
+      margin-right: auto;
+      margin-top: 2.5rem;
+      padding: 1.8rem 2.5rem;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-left: 4px solid var(--green);
+      border-top: 1px solid rgba(0, 255, 102, 0.35);
+      clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%);
+    }
+
+    pre {
+      background: rgba(3, 4, 7, 0.78);
+      border: 1px solid rgba(0, 255, 102, 0.3);
+      padding: 1.1rem;
+      overflow-x: auto;
+      color: var(--green);
+      margin-top: 0.8rem;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding: 1.5rem;
+      text-align: center;
+      color: #c9d1d9;
+      font-size: 0.85rem;
+      background: rgba(7, 9, 14, 0.75);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(0, 240, 255, 0.25);
+    }
+
+    [data-lang="en"] { display: none; }
+
+    @media (max-width: 768px) {
+      header, .box, .gallery, .deploy-panel { width: 96%; padding: 1.4rem; }
+      .box:nth-child(even) { text-align: left; }
+    }
   </style>
+
 </head>
 <body>
   <main class="wrap">
@@ -96,12 +294,14 @@
       <img src="captura2.png" alt="Esquema eléctrico animado por tensión y corriente" loading="lazy" />
     </section>
 
-    <section>
-      <h2>// Despliegue Rápido</h2>
-      <pre>git clone https://github.com
+    <section class="deploy-panel">
+      <h2 data-lang="es" style="margin-top: 0; padding-left: 0;">// Despliegue Rápido</h2>
+      <h2 data-lang="en" style="margin-top: 0; padding-left: 0;">// Quick Deployment</h2>
+      <pre>git clone https://github.com/chuckxv1/QucsSim_Lab
 cd QucsSim_Lab
-chmod +x instalar.sh && ./instalar.sh</pre>
+chmod +x instalar.sh &amp;&amp; ./instalar.sh</pre>
     </section>
+
 
     <footer>
       Desarrollado por chuckxv1 · Proyecto de ingeniería electrónica y simulación abierta
