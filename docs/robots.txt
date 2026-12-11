@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chuckxv1.github.io/QucsSim_Lab/sitemap.xml
