@@ -32,7 +32,7 @@ def compilar_netlist_multi(ruta_cir, canales):
 
     # Cabecera con opciones numéricas optimizadas para convergencia rápida en tiempo real
     out = [
-        "* Qucs-S Live Lab Qt Multi-Canal\n",
+        "* QucsSim_Lab Qt Multi-Canal\n",
         ".options method=gear reltol=0.015 trtol=5 abstol=1e-7 vntol=1e-3 gmin=1e-8 cshunt=1e-11 rshunt=1e6 itl4=150\n"
     ]
 
