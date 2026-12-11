@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QucsSim_Lab | Simulación de Circuitos en Tiempo Real</title>
+  <meta name="description" content="Herramienta interactiva de código abierto para simular circuitos en vivo con deslizadores, visualizar ondas y colorear esquemas según tensión y corriente." />
+  <meta name="keywords" content="simulador circuitos, electronica, osciloscopio en vivo, Python, PyQt5, SPICE, GNU/Linux" />
+  <meta name="author" content="chuckxv1" />
+  <link rel="canonical" href="https://github.io" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="QucsSim_Lab — Laboratorio Interactivo de Circuitos" />
+  <meta property="og:description" content="Ajusta parámetros en tiempo real, observa ondas al instante y visualiza esquemas animados." />
+  <meta property="og:url" content="https://github.io" />
+  <meta property="og:image" content="https://github.io" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "QucsSim_Lab",
+    "operatingSystem": "Linux",
+    "applicationCategory": "EducationalApplication, EngineeringSoftware",
+    "license": "https://gnu.org",
+    "description": "Banco interactivo de simulación electrónica en tiempo real con visualización de ondas y esquemas dinámicos.",
+    "author": { "@type": "Person", "name": "chuckxv1" },
+    "codeRepository": "https://github.com/chuckxv1/QucsSim_Lab"
+  }
+  </script>
+
+  <style>
+    :root { --bg: #07090e; --card: #0e131d; --cyan: #00f0ff; --yellow: #fcee0a; --pink: #ff0055; --text: #e6edf3; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: monospace; line-height: 1.6; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 2rem 1.2rem; }
+    header { border: 2px solid var(--cyan); background: var(--card); padding: 2rem; margin-bottom: 2rem; }
+    h1 { color: var(--yellow); font-size: 2.2rem; margin-bottom: 0.5rem; }
+    h2 { color: var(--cyan); border-bottom: 1px solid #263042; padding-bottom: 0.4rem; margin: 2rem 0 1rem; }
+    .badges span { display: inline-block; border: 1px solid var(--pink); color: var(--pink); padding: 0.2rem 0.6rem; margin: 0.3rem 0.3rem 0 0; font-size: 0.85rem; }
+    .btn { display: inline-block; margin-top: 1.2rem; padding: 0.7rem 1.3rem; background: var(--yellow); color: #000; text-decoration: none; font-weight: bold; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .box { background: var(--card); border-left: 3px solid var(--cyan); padding: 1.2rem; }
+    .gallery img { width: 100%; border: 1px solid var(--cyan); margin-top: 1rem; border-radius: 4px; }
+    pre { background: #030407; border: 1px solid #263042; padding: 1rem; overflow-x: auto; color: #00ff66; margin: 0.8rem 0; }
+    footer { margin-top: 3rem; text-align: center; color: #8b949e; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="badges">
+        <span>OPEN SOURCE // GPL-3.0</span>
+        <span>ELECTRÓNICA &amp; SPICE</span>
+        <span>GNU/LINUX</span>
+      </div>
+      <h1>QucsSim_Lab</h1>
+      <p>Laboratorio interactivo en tiempo real para simulación de circuitos analógicos y digitales con control mediante deslizadores y visualización térmica de esquemas.</p>
+      <a class="btn" href="https://github.com/chuckxv1/QucsSim_Lab" target="_blank" rel="noopener">VER CÓDIGO FUENTE EN GITHUB</a>
+    </header>
+
+    <section>
+      <h2>// Capacidades Técnicas</h2>
+      <div class="grid">
+        <article class="box">
+          <h3>Control en Tiempo Real</h3>
+          <p>Modifica valores de componentes, temperatura o frecuencia mientras observas la respuesta instantánea del circuito.</p>
+        </article>
+        <article class="box">
+          <h3>Doble Pantalla de Análisis</h3>
+          <p>Combina barridos paramétricos con un osciloscopio en vivo para inspeccionar tensiones, corrientes y potencias.</p>
+        </article>
+        <article class="box">
+          <h3>Esquemas Animados</h3>
+          <p>Renderiza diagramas eléctricos coloreando cada conductor según su nivel de tensión e intensidad.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery">
+      <h2>// Capturas del Entorno</h2>
+      <img src="captura.png" alt="Interfaz principal del simulador con gráficas y deslizadores" loading="lazy" />
+      <img src="captura2.png" alt="Esquema eléctrico animado por tensión y corriente" loading="lazy" />
+    </section>
+
+    <section>
+      <h2>// Despliegue Rápido</h2>
+      <pre>git clone https://github.com
+cd QucsSim_Lab
+chmod +x instalar.sh && ./instalar.sh</pre>
+    </section>
+
+    <footer>
+      Desarrollado por chuckxv1 · Proyecto de ingeniería electrónica y simulación abierta
+    </footer>
+  </main>
+</body>
+</html>
