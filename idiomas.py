@@ -29,7 +29,7 @@ TEXTOS = {
         "ej_v": "Voltage (V)", "ej_c1": "Channel 1 (°C / Ω / Hz)",
         "esq_info": "Electrical heatmap: Blue (0 V) → Green (6 V) → Red (12 V+) | Wheel: Zoom | Drag: Pan",
         "esq_fit": "Fit View", "tab_rap": "Quick Guide", "tab_man": "Full Manual",
-        "guia_rap": "QUICK GUIDE (QUCS-S LIVE LAB QT)\n\n1. Open your .sch in Qucs-S and press F2 (Simulate).\n2. Click '+ Add variable component' on the right to sweep NTC temperature (TEMP), components (COMPONENTE) or frequency (AC) in parallel.\n3. Toggle 'Auto' per channel or drag sliders manually in real time.\n4. Click 'Animated Schematic' to inspect live node voltage colors.",
-        "guia_man": "FULL MANUAL (QUCS-S LIVE LAB QT)\n\n- Left Column: Load .cir/.CIR netlist, set oscilloscope nodes, custom math formulas (I(VPr1) in mA, P(VPr1, V) in mW), Play/Pause, Reset, CSV export, Background image, Language ES/EN, and Y1/Y2 scales.\n- Center Plots: Top evolution plot & bottom live waveform oscilloscope.\n- Right Column: Independent parallel sweep channels & Animated Schematic viewer."
+        "guia_rap": "QUICK GUIDE (QucsSim_Lab QT)\n\n1. Open your .sch in Qucs-S and press F2 (Simulate).\n2. Click '+ Add variable component' on the right to sweep NTC temperature (TEMP), components (COMPONENTE) or frequency (AC) in parallel.\n3. Toggle 'Auto' per channel or drag sliders manually in real time.\n4. Click 'Animated Schematic' to inspect live node voltage colors.",
+        "guia_man": "FULL MANUAL (QucsSim_Lab QT)\n\n- Left Column: Load .cir/.CIR netlist, set oscilloscope nodes, custom math formulas (I(VPr1) in mA, P(VPr1, V) in mW), Play/Pause, Reset, CSV export, Background image, Language ES/EN, and Y1/Y2 scales.\n- Center Plots: Top evolution plot & bottom live waveform oscilloscope.\n- Right Column: Independent parallel sweep channels & Animated Schematic viewer."
     }
 }
