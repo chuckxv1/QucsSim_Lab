@@ -30,9 +30,21 @@
   </script>
 
   <style>
-    :root { --bg: #07090e; --card: #0e131d; --cyan: #00f0ff; --yellow: #fcee0a; --pink: #ff0055; --text: #e6edf3; }
+    :root { --bg: #07090e; --card: rgba(14, 19, 29, 0.82); --cyan: #00f0ff; --yellow: #fcee0a; --pink: #ff0055; --text: #e6edf3; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); font-family: monospace; line-height: 1.6; }
+        body {
+      background-color: var(--bg);
+      background-image: 
+        linear-gradient(rgba(7, 9, 14, 0.78), rgba(7, 9, 14, 0.85)),
+        url("fondoweb.jpeg");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: monospace;
+      line-height: 1.6;
+    }
     .wrap { max-width: 1000px; margin: 0 auto; padding: 2rem 1.2rem; }
     header { border: 2px solid var(--cyan); background: var(--card); padding: 2rem; margin-bottom: 2rem; }
     h1 { color: var(--yellow); font-size: 2.2rem; margin-bottom: 0.5rem; }
