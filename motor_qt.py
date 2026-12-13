@@ -6,9 +6,50 @@ múltiples parámetros variables simultáneos y ejecutar Ngspice en un proceso
 paralelo independiente sin bloquear la interfaz gráfica.
 """
 
+import glob
 import logging
+import os
 import re
+import sys
 import numpy as np
+
+
+def _find_libngspice():
+    """Busca libngspice en el bundle de PyInstaller, el sistema o rutas estándar.
+
+    Orden: variable NGSPICE_LIB -> junto al ejecutable/_MEIPASS -> rutas de sistema.
+    Devuelve la ruta absoluta o 'libngspice.so' (fallback al cargador del sistema).
+    """
+    env = os.environ.get("NGSPICE_LIB")
+    if env and os.path.exists(env):
+        return env
+    bases = []
+    if getattr(sys, "frozen", False):
+        bases.append(getattr(sys, "_MEIPASS", os.path.dirname(sys.executable)))
+        bases.append(os.path.dirname(os.path.abspath(sys.executable)))
+    bases.append(os.path.dirname(os.path.abspath(__file__)))
+    for base in bases:
+        for pat in ("libngspice.so*", "libngspice*.so*"):
+            for hit in sorted(glob.glob(os.path.join(base, pat))):
+                if os.path.isfile(hit):
+                    return hit
+    for prefix in ("/usr/lib/x86_64-linux-gnu", "/usr/lib", "/usr/local/lib", "/lib/x86_64-linux-gnu"):
+        for pat in ("libngspice.so*", "libngspice.so"):
+            hits = sorted(glob.glob(os.path.join(prefix, pat)))
+            for hit in hits:
+                if os.path.isfile(hit):
+                    return hit
+    return "libngspice.so"
+
+
+# Fija la ruta de la librería compartida antes de que PySpice la cargue.
+_LIBNGSPICE = _find_libngspice()
+try:
+    from PySpice.Spice.NgSpice import Shared as _NgShared
+    _NgShared.NgSpiceShared.LIBRARY_PATH = _LIBNGSPICE
+    _NgShared.NgSpiceShared.LIBRARY_PATH_OPTION = ""
+except Exception:
+    pass
 from PySpice.Spice.NgSpice.Shared import NgSpiceShared
 
 # Silencia avisos informativos internos de PySpice sobre versiones recientes de Ngspice
