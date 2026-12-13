@@ -30,7 +30,7 @@ chmod +x instalar.sh && ./instalar.sh
 2. **Build standalone Linux binary (`dist/QucsSim_Qt`):** `chmod +x compilar.sh && ./compilar.sh`
 
 ## Automatic Integration with Qucs-S (`F2`)
-1. Create the launcher `~/.local/bin/octave` pointing to `dist/QucsSim_Qt/QucsSim_Qt` with the latest `.cir` file.
+1. Create the launcher `~/.local/bin/octave` pointing to `dist/QucsSim_Qt` with the latest `.cir` file.
 2. In **Qucs-S**, set the Octave path to `~/.local/bin/octave` and check **Run script after simulation** (`Ctrl + .`).
 
 ## Repository Structure
