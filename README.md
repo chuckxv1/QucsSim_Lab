@@ -45,7 +45,7 @@ pip install PySpice pyinstaller
    cat << 'EOS' > ~/.local/bin/octave
    #!/bin/bash
    CIR=\$(find ~/.local/share/qucs-s ~/.qucs ~/QucsWorkspace -iname "*.cir" -printf "%T@ %p\n" 2>/dev/null | sort -n | tail -n 1 | cut -d' ' -f2-)
-   setsid -f /ruta/a/QucsSim_Lab/dist/QucsSim_Qt/QucsSim_Qt "\$CIR" </dev/null >/dev/null 2>&1
+   setsid -f /ruta/a/QucsSim_Lab/dist/QucsSim_Qt "\$CIR" </dev/null >/dev/null 2>&1
    EOS
    chmod +x ~/.local/bin/octave
    ```
