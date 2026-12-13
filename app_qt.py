@@ -109,47 +109,6 @@ class TarjetaVariable(QFrame):
         self.slider.setValue(nv)
 
 
-class QucsLiveLabQt(QMainWindow):
-    """Ventana principal de 3 columnas: controles, gráficas y canales paralelos."""
-
-    def __init__(self, cir_inicial=""):
-        super().__init__()
-        self.setWindowTitle("QucsSim_Lab (Qt + Ngspice Tiempo Real)")
-        self.resize(1420, 820)
-        self.proceso, self.cola_in, self.cola_out = None, None, None
-        self.pausado, self.auto_sweep, self.ocupado = True, False, False
-        self.paso_idx, self.l_var, self.win_esq = 0, None, None
-        self.hist_x, self.hist_v, self.hist_y, self.l_tend, self.l_osc = [], [], {}, {}, {}
-        self.tarjetas, self.elementos_cir, self.tiene_ntc = [], [], False
-
-        # Carga del fondo genérico interno o personalizado guardado en configuración
-        self.cfg_path = os.path.expanduser("~/.config/qucssim_qt.json")
-        base_dir = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
-        self.lang = "ES"; self.ruta_bg_def = os.path.join(base_dir, "fondo_paleta.bmp")
-        ruta_bg = self.ruta_bg_def
-        if os.path.exists(self.cfg_path):
-            try:
-                c = json.load(open(self.cfg_path))
-                if c.get("lang") in ("ES", "EN"): self.lang = c["lang"]
-                if c.get("fondo") and os.path.exists(c["fondo"]): ruta_bg = c["fondo"]
-            except Exception: pass
-        self.bg_img = QImage(ruta_bg) if os.path.exists(ruta_bg) else None
-
-        # Hoja de estilos oscura semitransparente para dejar ver el fondo
-        self.setStyleSheet("""
-            QMainWindow { background-color: #1e1f29; }
-            QWidget { background: transparent; color: #f8f8f2; font-family: Sans-Serif; font-size: 8.5pt; }
-            QGroupBox { background-color: rgba(25, 26, 35, 165); border: 1px solid #6272a4; border-radius: 6px; margin-top: 8px; padding-top: 6px; font-weight: bold; color: #8be9fd; }
-            QGroupBox::title { subcontrol-origin: margin; left: 8px; padding: 0 3px; }
-            QLineEdit, QComboBox, QTextEdit { background-color: rgba(35, 37, 48, 235); border: 1px solid #6272a4; border-radius: 4px; padding: 2px 4px; color: #f8f8f2; }
-            QComboBox QAbstractItemView { background-color: #282a36; color: #f8f8f2; selection-background-color: #6272a4; selection-color: #ffffff; border: 1px solid #6272a4; }
-            QPushButton { background-color: rgba(68, 71, 90, 230); border: 1px solid #6272a4; border-radius: 4px; padding: 4px 6px; font-weight: bold; color: #f8f8f2; }
-            QPushButton:hover { background-color: #6272a4; }
-            QLabel { background: transparent; }
-            QSlider::groove:horizontal { height: 5px; background: #44475a; border-radius: 3px; }
-            QSlider::handle:horizontal { background: #ffffff; border: 2px solid #8be9fd; width: 14px; height: 14px; margin: -5px 0; border-radius: 7px; }
-        """)
-
 
 class QucsLiveLabQt(QMainWindow):
     """Ventana principal de 3 columnas: controles, gráficas y canales paralelos."""
@@ -345,7 +304,11 @@ class QucsLiveLabQt(QMainWindow):
     def iniciar_motor(self):
         """Compila el netlist multicanal e inicia el subproceso de Ngspice."""
         if not self.tarjetas: return
-        if self.proceso and self.proceso.is_alive(): self.proceso.terminate()
+        if self.proceso and self.proceso.is_alive():
+            try: self.cola_in.put(None)
+            except Exception: pass
+            self.proceso.terminate(); self.proceso.join(timeout=2)
+            if self.proceso.is_alive(): self.proceso.kill()
         self.cola_in, self.cola_out = Queue(), Queue(); self.ocupado = True
         canales = [{"modo": t.cb_modo.currentText(), "elem": t.cb_elem.currentText(), "val": t.valor()} for t in self.tarjetas]
         modos = [c["modo"] for c in canales]
@@ -361,6 +324,14 @@ class QucsLiveLabQt(QMainWindow):
 
     def pausar_sim(self):
         self.pausado = True; self.btn_pausa.setStyleSheet("background-color: #ffb86c; color: #282a36;"); self.btn_init.setStyleSheet("")
+
+    def closeEvent(self, event):
+        if self.proceso and self.proceso.is_alive():
+            try: self.cola_in.put(None)
+            except Exception: pass
+            self.proceso.terminate(); self.proceso.join(timeout=2)
+            if self.proceso.is_alive(): self.proceso.kill()
+        super().closeEvent(event)
 
     def limpiar_grafica(self):
         self.paso_idx = 0; self.hist_x.clear(); self.hist_v.clear()
@@ -436,4 +407,5 @@ class QucsLiveLabQt(QMainWindow):
             self.ocupado = True; self.cola_in.put([t.valor() for t in self.tarjetas])
 
 if __name__ == "__main__":
-    app = QApplication(sys.argv); win = QucsLiveLabQt(sys.argv.pop(1) if len(sys.argv) > 1 else ""); win.show(); sys.exit(app.exec_())
+    cir_arg = sys.argv[1] if len(sys.argv) > 1 else ""
+    app = QApplication(sys.argv); win = QucsLiveLabQt(cir_arg); win.show(); sys.exit(app.exec_())

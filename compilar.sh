@@ -1,5 +1,7 @@
 #!/bin/bash
-cd /home/chuck/QucsSim_Lab || exit 1
+set -e
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR" || exit 1
 LIB_NGSPICE=$(find /usr/lib /usr/local/lib -name "libngspice.so*" 2>/dev/null | head -n 1)
 python3 -m PyInstaller --noconfirm --onedir --windowed --name "QucsSim_Qt" \
   --add-data "motor_qt.py:." --add-data "guia_textos.py:." --add-data "esquema_animado.py:." --add-data "fondo_paleta.bmp:." \
